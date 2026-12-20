@@ -22,8 +22,7 @@ export default function HomePage() {
 
       <div id="hero" data-webild-section="HeroFloatingModel" data-webild-section-id="HeroFloatingModel-1" data-section="hero" data-scene>
         <HeroFloatingModel
-          modelSrc="https://storage.googleapis.com/webild/default/models/supplement-jar/model.16a424ede095.glb"
-          modelScale={1.2}
+          modelSrc=""
           title={[
             "Deliano",
             "Kaffee"
@@ -60,7 +59,7 @@ export default function HomePage() {
           ]}
           productLabel="Handgerösteter Espresso - Black Edition"
           productName="Wasserburg Dark"
-          productSpec="500 g Aromadose"
+          productSpec="500 g Kaffeegenuss"
           stats={[
             {
               value: "500 g",
@@ -80,11 +79,12 @@ export default function HomePage() {
             }
           ]}
           detailsLabel="Zutaten & Röstung"
-          details="100% handverlesene Arabica Kaffeebohnen, dunkel im Trommelröster geröstet, frisch in der edlen schwarze Aromadose verpackt."
-          descriptionLabel="Über die schwarze Dose"
-          description="Unsere Black Edition bringt die intensivste Röstung von Deliano Wasserburg zu dir nach Hause. In der mattschwarzen Dose ist dein Kaffee optimal vor Licht und Luft geschützt."
+          details="100% handverlesene Arabica Kaffeebohnen, dunkel im Trommelröster geröstet, aromatisch und frisch verpackt."
+          descriptionLabel="Über unseren Kaffee"
+          description="Unsere Black Edition bringt die intensivste Röstung von Deliano Wasserburg zu dir nach Hause. Optimal geröstet ist dein Kaffee voller Geschmack und Aroma."
           button={{
-            text: "Dose drehen"
+            text: "Mehr erfahren",
+            href: "#services"
           }}
           introDelay={1}
         />

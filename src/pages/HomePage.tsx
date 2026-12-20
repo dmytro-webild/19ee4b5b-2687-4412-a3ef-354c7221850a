@@ -22,7 +22,8 @@ export default function HomePage() {
 
       <div id="hero" data-webild-section="HeroFloatingModel" data-webild-section-id="HeroFloatingModel-1" data-section="hero" data-scene>
         <HeroFloatingModel
-          modelSrc="https://storage.googleapis.com/webild/default/models/coffee-cup-takeaway/model.7c859bcfb3d3.glb"
+          modelSrc="https://storage.googleapis.com/webild/default/models/supplement-jar/model.16a424ede095.glb"
+          modelScale={1.2}
           title={[
             "Deliano",
             "Kaffee"
@@ -57,9 +58,9 @@ export default function HomePage() {
               caption: "Rösterei Ort"
             }
           ]}
-          productLabel="Handgerösteter Espresso"
-          productName="Wasserburg"
-          productSpec="500 g ganze Bohne"
+          productLabel="Handgerösteter Espresso - Black Edition"
+          productName="Wasserburg Dark"
+          productSpec="500 g Aromadose"
           stats={[
             {
               value: "500 g",
@@ -78,12 +79,12 @@ export default function HomePage() {
               caption: "Geröstet"
             }
           ]}
-          detailsLabel="Zutaten"
-          details="100% handverlesene Arabica Kaffeebohnen, schonend im Trommelröster geröstet."
-          descriptionLabel="Über unseren Kaffee"
-          description="Lass dich auf ein neues Geschmackserlebnis ein. Unsere Kaffees und Espressi werden in der eigenen Rösterei in Wasserburg sorgsam von Hand geröstet."
+          detailsLabel="Zutaten & Röstung"
+          details="100% handverlesene Arabica Kaffeebohnen, dunkel im Trommelröster geröstet, frisch in der edlen schwarze Aromadose verpackt."
+          descriptionLabel="Über die schwarze Dose"
+          description="Unsere Black Edition bringt die intensivste Röstung von Deliano Wasserburg zu dir nach Hause. In der mattschwarzen Dose ist dein Kaffee optimal vor Licht und Luft geschützt."
           button={{
-            text: "Packung drehen"
+            text: "Dose drehen"
           }}
           introDelay={1}
         />

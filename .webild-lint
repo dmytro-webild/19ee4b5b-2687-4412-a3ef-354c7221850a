@@ -1,0 +1,10 @@
+src/components/Layout.tsx
+src/components/sections/contact/ContactOutlineForm.tsx
+src/components/sections/faq/FaqBoxedAccordion.tsx
+src/components/sections/features/ProcessDashedTrack.tsx
+src/components/sections/features/ServicesTiltBento.tsx
+src/components/sections/footer/FooterGiantWordmark.tsx
+src/components/sections/hero/HeroFloatingModel.tsx
+src/components/sections/statement/CtaScrubStatement.tsx
+src/components/sections/testimonial/TestimonialDragCards.tsx
+src/pages/HomePage.tsx

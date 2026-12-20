@@ -207,7 +207,7 @@ const HeroFloatingModel = ({
                   <div aria-hidden="true" className="absolute bottom-2.5 right-2.5 size-2.5 border-b border-r border-foreground/40" />
                   <div className="flex items-start justify-between gap-[0.75rem] font-mono text-[length:var(--text-label)]">
                     <div className="flex min-w-0 items-start gap-[0.5em]">
-                      <div aria-hidden="true" className="mt-[0.325em] size-[0.45em] shrink-0 bg-foreground" />
+                      <div aria-hidden="true" className="mt-[0.325em] size-[0.45em] shrink-0 bg-accent" />
                       <p className="min-w-0 text-balance uppercase leading-[1.1] [overflow-wrap:anywhere]">{tag.label}</p>
                     </div>
                     <p aria-hidden="true" className="hidden shrink-0 text-[length:var(--text-small)] leading-[1.2] text-muted-foreground lg:block">{String(i + 1).padStart(2, "0")}</p>
@@ -218,8 +218,8 @@ const HeroFloatingModel = ({
 
               <motion.div {...lift(0.4)} className="pointer-events-auto absolute right-0 top-0 flex h-[22%] w-[calc((100%-1px)/2)] flex-col items-end justify-between gap-[0.5rem] p-[clamp(0.75rem,1.25vw,1.25rem)] lg:w-[calc((100%-3px)/4)]">
                 <div aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center border border-line">
-                  <div className="flex size-4 items-center justify-center rounded-full border border-foreground/40">
-                    <div className="size-1 rounded-full bg-foreground" />
+                  <div className="flex size-4 items-center justify-center rounded-full border border-accent/70">
+                    <div className="size-1 rounded-full bg-accent" />
                   </div>
                 </div>
                 {marker && <p className="whitespace-nowrap font-mono text-[length:var(--text-small)] uppercase leading-[1.2] text-muted-foreground">{marker}</p>}
@@ -243,7 +243,7 @@ const HeroFloatingModel = ({
                       className="flex min-w-0 flex-col gap-[0.375rem]"
                     >
                       <div className="flex min-w-0 items-center gap-[0.5em] font-mono text-[length:var(--text-label)]">
-                        <div aria-hidden="true" className="size-[0.45em] shrink-0 bg-foreground" />
+                        <div aria-hidden="true" className="size-[0.45em] shrink-0 bg-accent" />
                         <p className="min-w-0 truncate whitespace-nowrap uppercase leading-none pb-[0.2em] -mb-[0.2em]">{item.value}</p>
                       </div>
                       {item.caption && <p className="min-w-0 text-balance font-mono text-[length:var(--text-small)] uppercase leading-[1.2] text-muted-foreground">{item.caption}</p>}

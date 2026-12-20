@@ -29,7 +29,7 @@
   --primary-cta-text: #ffffff;
   --secondary-cta: #f4f7f5;
   --secondary-cta-text: #132019;
-  --background-accent: #3a8ad7;
+  --background-accent: #facc15;
 
   --background: #e5eae7;
   --foreground: #132019;
@@ -44,7 +44,7 @@
   --muted: #d6ddd9;
   --muted-foreground: #4f5d55;
   --accent: var(--background-accent);
-  --accent-foreground: #122119;
+  --accent-foreground: #132019;
   --deep: #132019;
   --deep-foreground: #ffffff;
   --destructive: #e5484d;

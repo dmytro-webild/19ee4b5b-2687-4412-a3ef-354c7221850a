@@ -14,7 +14,7 @@ const SINE_OUT = [0.39, 0.575, 0.565, 1] as const;
 type Stat = { value: string; caption?: string };
 type Tag = { label: string; caption?: string };
 
-type HeroFloatingModelProps = ({ modelSrc?: string; model?: never } | { model: ReactNode; modelSrc?: never }) & {
+type HeroFloatingModelProps = ({ modelSrc?: string; model?: never } | { model?: ReactNode; modelSrc?: never }) & {
   title?: string[];
   subtitle?: string;
   tags?: Tag[];
@@ -28,7 +28,7 @@ type HeroFloatingModelProps = ({ modelSrc?: string; model?: never } | { model: R
   details?: string;
   descriptionLabel?: string;
   description?: string;
-  button?: { text: string };
+  button?: { text: string; href?: string };
   introDelay?: number;
   modelScale?: number;
   ariaLabel?: string;
@@ -82,7 +82,7 @@ const Chars = ({ text, play, reduce, delay, ease, duration, inView }: CharsProps
 };
 
 const HeroFloatingModel = ({
-  modelSrc = "https://storage.googleapis.com/webild/default/models/can/model.f6f3982ffc0d.glb",
+  modelSrc = "",
   model,
   title = ["Naturally", "Sparkling"],
   subtitle = "Spring water. Real fruit. Nothing else.",
@@ -128,7 +128,8 @@ const HeroFloatingModel = ({
   const spin = useMotionValue(0);
   const { scrollYProgress } = useScroll({ target: rootRef, offset: ["start start", "end end"] });
 
-  const loaded = (!active && loadProgress === 100) || (model !== undefined && !active);
+  const hasModel = Boolean(modelSrc || model);
+  const loaded = !hasModel || (!active && loadProgress === 100) || (model !== undefined && !active);
   const play = reduce || ((intro || delayDone) && (loaded || timedOut));
   const [lineOne = "", lineTwo = ""] = title;
   const sideTags = tags.slice(0, 2);
@@ -171,16 +172,18 @@ const HeroFloatingModel = ({
   });
 
   return (
-    <section ref={rootRef} aria-label={ariaLabel ?? title.join(" ")} data-scene className={cn("relative isolate h-[200svh] w-full overflow-x-clip bg-transparent text-foreground", className)}>
-      <div aria-hidden="true" className="pointer-events-none sticky top-0 z-[2] h-svh w-full">
-        <SceneBoundary>
-          <Suspense fallback={null}>
-            <FloatingModelScene {...(model ? { model } : { src: modelSrc })} progress={scrollYProgress} spin={spin} started={play} active={visible} reduce={reduce} scale={modelScale} />
-          </Suspense>
-        </SceneBoundary>
-      </div>
+    <section ref={rootRef} aria-label={ariaLabel ?? title.join(" ")} data-scene className={cn("relative isolate w-full overflow-x-clip bg-transparent text-foreground", hasModel ? "h-[200svh]" : "min-h-svh", className)}>
+      {hasModel && (
+        <div aria-hidden="true" className="pointer-events-none sticky top-0 z-[2] h-svh w-full">
+          <SceneBoundary>
+            <Suspense fallback={null}>
+              <FloatingModelScene {...(model ? { model } : { src: modelSrc })} progress={scrollYProgress} spin={spin} started={play} active={visible} reduce={reduce} scale={modelScale} />
+            </Suspense>
+          </SceneBoundary>
+        </div>
+      )}
 
-      <div className="absolute inset-0">
+      <div className={hasModel ? "absolute inset-0" : "relative flex flex-col w-full"}>
         <div className="relative flex h-svh w-full flex-col items-center justify-center">
           <div className="pointer-events-none absolute inset-x-0 bottom-[12svh] top-[5.25rem] mx-auto flex w-[var(--container)] flex-col lg:bottom-[2.5svh] lg:top-[calc(2.5svh+4.5rem)]">
             <div className={cn("pointer-events-none relative min-h-0 flex-1 rounded-t-[var(--radius-card)] border border-b-0 border-line", strip.length === 0 && "rounded-b-[var(--radius-card)] border-b")}>
@@ -307,9 +310,15 @@ const HeroFloatingModel = ({
             ))}
             {button?.text && (
               <div className="col-span-2 row-start-4 border-t border-line bg-card p-[0.75rem] lg:hidden">
-                <button type="button" onClick={onSpin} className="btn-primary w-full justify-center">
-                  <p className="btn-label">{button.text}</p>
-                </button>
+                {button.href ? (
+                  <a href={button.href} className="btn-primary w-full justify-center">
+                    <p className="btn-label">{button.text}</p>
+                  </a>
+                ) : (
+                  <button type="button" onClick={onSpin} className="btn-primary w-full justify-center">
+                    <p className="btn-label">{button.text}</p>
+                  </button>
+                )}
               </div>
             )}
 
@@ -380,9 +389,15 @@ const HeroFloatingModel = ({
             {button?.text && (
               <div className="hidden flex-col justify-end bg-card p-[clamp(0.75rem,1.25vw,1.25rem)] lg:col-start-4 lg:row-start-3 lg:flex">
                 <motion.div {...rise(0.2)}>
-                  <button type="button" onClick={onSpin} className="btn-primary w-full justify-center">
-                    <p className="btn-label">{button.text}</p>
-                  </button>
+                  {button.href ? (
+                    <a href={button.href} className="btn-primary w-full justify-center">
+                      <p className="btn-label">{button.text}</p>
+                    </a>
+                  ) : (
+                    <button type="button" onClick={onSpin} className="btn-primary w-full justify-center">
+                      <p className="btn-label">{button.text}</p>
+                    </button>
+                  )}
                 </motion.div>
               </div>
             )}
